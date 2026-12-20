@@ -26,5 +26,6 @@ jobs:
         with:
           name: RxCMVS-Windows-x86
           path: |
-            build/**/Release/*.exe
-            build/**/Release/*.dll
+            build/**/*.exe
+            build/**/*.dll
+          if-no-files-found: error
