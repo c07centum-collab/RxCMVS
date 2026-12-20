@@ -26,6 +26,8 @@ jobs:
         with:
           name: RxCMVS-Windows-x86
           path: |
-            build/**/*.exe
-            build/**/*.dll
+            **/*.exe
+            **/*.dll
+            !**/CompilerId*
+            !**/CMakeFiles/**
           if-no-files-found: error
