@@ -24,9 +24,9 @@ jobs:
       - name: Collect built files
         shell: pwsh
         run: |
+          $files = Get-ChildItem -Recurse -Include *.exe,*.dll | Where-Object { $_.FullName -notmatch "CMakeFiles" }
           New-Item -ItemType Directory -Force -Path dist
-          Get-ChildItem -Recurse -Include *.exe,*.dll | Where-Object { $_.FullName -notmatch "CMakeFiles" } | Copy-Item -Destination dist
-          Get-ChildItem dist
+          $files | Copy-Item -Destination dist
 
       - name: Upload Build Artifacts
         uses: actions/upload-artifact@v4
