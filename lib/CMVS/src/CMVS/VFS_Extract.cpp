@@ -137,11 +137,12 @@ namespace CMVS::VFS
 		sg_fnRegVideoPath = (Fn_RegVideoPath)fnRegVideoPath;
 
 		Rut::RxHook::Detours::Begin();
-		Rut::RxHook::Detours::Attach(&sg_fnRegCommPath, RegCommPath_Hook);
-		Rut::RxHook::Detours::Attach(&sg_fnRegImagePath, RegImagePath_Hook);
-		Rut::RxHook::Detours::Attach(&sg_fnRegVideoPath, RegVideoPath_Hook);
+		if (sg_fnRegCommPath)  Rut::RxHook::Detours::Attach(&sg_fnRegCommPath, RegCommPath_Hook);
+		if (sg_fnRegImagePath) Rut::RxHook::Detours::Attach(&sg_fnRegImagePath, RegImagePath_Hook);
+		if (sg_fnRegVideoPath) Rut::RxHook::Detours::Attach(&sg_fnRegVideoPath, RegVideoPath_Hook);
 		Rut::RxHook::Detours::Commit();
 
 		::CreateThread(NULL, NULL, (LPTHREAD_START_ROUTINE)ExtractThread, NULL, NULL, NULL);
 	}
+
 }
